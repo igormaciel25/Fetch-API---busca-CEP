@@ -34,6 +34,23 @@ cepInput.addEventListener("blur", async () => {
   }
 });
 
+// Função para restaurar dados do localStorage ao carregar a página
+function restaurarDados() {
+    const savedData = localStorage.getItem('enderecoDados');
+    if (savedData) {
+        const data = JSON.parse(savedData);
+        document.getElementById('cep').value = formatarCep(data.cep) || '';
+        document.getElementById('logradouro').value = data.logradouro || '';
+        document.getElementById('complemento').value = data.complemento || '';
+        document.getElementById('bairro').value = data.bairro || '';
+        document.getElementById('cidade').value = data.cidade || '';
+        document.getElementById('uf').value = data.uf || '';
+    }
+}
+// Restaurar dados ao carregar a página
+document.addEventListener('DOMContentLoaded', restaurarDados);
+
+
 // Evento de submit
 document.getElementById("form-endereco").addEventListener("submit", function(e) {
   e.preventDefault();
