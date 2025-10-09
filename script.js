@@ -34,17 +34,27 @@ cepInput.addEventListener("blur", async () => {
   }
 });
 
+// Função para salvar dados no localStorage
+function salvarDados() {
+    const formData = {
+        cep: document.getElementById('cep').value,
+        logradouro: document.getElementById('logradouro').value,
+        bairro: document.getElementById('bairro').value,
+        cidade: document.getElementById('cidade').value,
+        uf: document.getElementById('estado').value
+    };
+    localStorage.setItem('enderecoDados', JSON.stringify(formData));
+}
+
 // Função para restaurar dados do localStorage ao carregar a página
 function restaurarDados() {
     const savedData = localStorage.getItem('enderecoDados');
     if (savedData) {
         const data = JSON.parse(savedData);
-        document.getElementById('cep').value = formatarCep(data.cep) || '';
         document.getElementById('logradouro').value = data.logradouro || '';
-        document.getElementById('complemento').value = data.complemento || '';
         document.getElementById('bairro').value = data.bairro || '';
         document.getElementById('cidade').value = data.cidade || '';
-        document.getElementById('uf').value = data.uf || '';
+        document.getElementById('estado').value = data.uf || '';
     }
 }
 // Restaurar dados ao carregar a página
@@ -54,5 +64,6 @@ document.addEventListener('DOMContentLoaded', restaurarDados);
 // Evento de submit
 document.getElementById("form-endereco").addEventListener("submit", function(e) {
   e.preventDefault();
+  salvarDados(); // Salva no localStorage ao submeter o formulário
   alert("Formulário enviado com sucesso!");
 });
